@@ -22,6 +22,4 @@ public class User {
     String password;
     String role;
 
-    @OneToMany(fetch = FetchType.LAZY)
-    private List<Review> reviews;
 }

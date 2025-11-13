@@ -31,7 +31,6 @@ public class Book {
     @ManyToMany(fetch = FetchType.LAZY)
     private List<Author> authors;
 
-    @OneToMany(fetch = FetchType.LAZY)
-    private List<Review> reviews;
+
 }
 
