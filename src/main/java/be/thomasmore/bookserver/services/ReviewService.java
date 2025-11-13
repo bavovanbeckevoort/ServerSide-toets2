@@ -47,17 +47,17 @@ public class ReviewService {
         reviewToSave.setBook(book);
         reviewToSave.setUser(user);
         reviewToSave.setReviewerName(username);
-        reviewRepository.save(reviewToSave);
-        return reviewDTOConverter.convertToDto(reviewToSave);
+        Review reviewToReturn = reviewRepository.save(reviewToSave);
+        return reviewDTOConverter.convertToDto(reviewToReturn);
 
     }
 
-    public List<Review> getReviewsForBook(Integer bookId) {
+    public List<ReviewDTO> getReviewsForBook(Integer bookId) {
         List<Review> reviews = reviewRepository.findAll();
-        List<Review> ReturnReviews = new ArrayList<>();
+        List<ReviewDTO> ReturnReviews = new ArrayList<>();
         for (Review review : reviews) {
             if(review.getBook().getId() == bookId) {
-                ReturnReviews.add(review);
+                ReturnReviews.add(reviewDTOConverter.convertToDto(review));
             }
         }
 
